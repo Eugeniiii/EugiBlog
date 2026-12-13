@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Вхід автора — EugiBlog{% endblock %}
+{% block body %}
+<section class="form-panel auth-panel"><span class="eyebrow">РАДІ БАЧИТИ</span><h1>Вхід</h1>{% include "errors.html" %}<form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="login">Логін</label><input type="text" name="login" id="login" autocomplete="username" value="{{ request.form.get('login', '') }}" required>
+    <label for="password">Пароль</label><input type="password" name="password" id="password" autocomplete="current-password" required>
+    <label class="remember-choice"><input type="checkbox" name="remember" value="1" {% if request.method == 'GET' or request.form.get('remember') == '1' %}checked{% endif %}><span>Запам’ятати мене на цьому пристрої</span></label>
+    <button class="primary-button" type="submit">Увійти <span>↗</span></button>
+</form><p class="form-switch">Ще немає акаунта? <a href="{{ url_for('register') }}">Зареєструватися</a></p></section>
+{% endblock %}

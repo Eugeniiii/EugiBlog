@@ -1,0 +1,26 @@
+<aside class="sidebar" aria-label="Головна навігація">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="EugiBlog — головна"><span class="brand-glyph">E</span><span class="brand-name">EugiBlog</span></a>
+    <label class="sidebar-toggle-button" for="sidebar-toggle" title="Згорнути або розгорнути панель"><span class="material-symbols-rounded toggle-glyph" aria-hidden="true">menu</span><span class="toggle-caption">Згорнути меню</span><span class="toggle-caption-collapsed">Розгорнути меню</span></label>
+    <div class="side-label">ПЕРЕГЛЯД</div>
+    <nav class="side-nav" aria-label="Категорії блогу">
+        <a class="side-link {% if request.path == '/' or request.path == '/index' %}is-current{% endif %}" href="{{ url_for('index') }}"><span class="material-symbols-rounded nav-icon" aria-hidden="true">home</span><span class="nav-text">Головна</span></a>
+        <a class="side-link {% if request.path == '/feed' %}is-current{% endif %}" href="{{ url_for('feed') }}"><span class="material-symbols-rounded nav-icon" aria-hidden="true">dynamic_feed</span><span class="nav-text">Стрічка</span></a>
+        <a class="side-link {% if request.path.endswith('category1') %}is-current{% endif %}" href="/post/category/category1"><span class="material-symbols-rounded nav-icon" aria-hidden="true">person</span><span class="nav-text">Власне життя</span></a>
+        <a class="side-link {% if request.path.endswith('category2') %}is-current{% endif %}" href="/post/category/category2"><span class="material-symbols-rounded nav-icon" aria-hidden="true">code_blocks</span><span class="nav-text">GameDev</span></a>
+        <a class="side-link {% if request.path.endswith('category3') %}is-current{% endif %}" href="/post/category/category3"><span class="material-symbols-rounded nav-icon" aria-hidden="true">lightbulb</span><span class="nav-text">Ідеї</span></a>
+        <a class="side-link {% if request.path.endswith('category4') %}is-current{% endif %}" href="/post/category/category4"><span class="material-symbols-rounded nav-icon" aria-hidden="true">folder_open</span><span class="nav-text">Інші проєкти</span></a>
+    </nav>
+    <div class="side-bottom">
+        <a class="side-link" href="{{ url_for('about') }}"><span class="material-symbols-rounded nav-icon" aria-hidden="true">account_circle</span><span class="nav-text">Про автора</span></a>
+        {% if current_user %}
+            <div class="account-card"><span class="account-avatar">{{ current_user['name'][:1]|upper }}</span><span class="account-copy"><strong>{{ current_user['name'] }}</strong><small>{{ 'Адміністратор' if current_user['role'] == 'admin' else 'Читач' }}</small></span></div>
+            {% if current_user['role'] == 'admin' %}<a class="side-link admin-edit-link" href="{{ url_for('user_edit') }}"><span class="material-symbols-rounded nav-icon" aria-hidden="true">manage_accounts</span><span class="nav-text">Профіль автора</span></a>{% endif %}
+            <form class="side-form" method="POST" action="{{ url_for('out') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="side-link side-button" type="submit" aria-label="Вийти з акаунта"><span class="material-symbols-rounded nav-icon" aria-hidden="true">logout</span><span class="nav-text">Вийти</span></button></form>
+        {% else %}
+            <a class="auth-card" href="{{ url_for('auth') }}" aria-label="Увійти"><span class="material-symbols-rounded auth-card-icon" aria-hidden="true">login</span><span class="auth-card-copy"><strong>Увійти</strong><small>Радий бачити знову</small></span></a>
+            <a class="side-link register-link" href="{{ url_for('register') }}"><span class="material-symbols-rounded nav-icon" aria-hidden="true">person_add</span><span class="nav-text">Створити акаунт</span></a>
+        {% endif %}
+        <a class="side-link appearance-link" href="{{ url_for('appearance') }}"><span class="material-symbols-rounded nav-icon" aria-hidden="true">palette</span><span class="nav-text">Оформлення</span></a>
+        <span class="sidebar-caption">Особисті нотатки · 2026</span>
+    </div>
+</aside>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація — EugiBlog{% endblock %}
+{% block body %}
+<section class="form-panel auth-panel"><span class="eyebrow">СВОЄ МІСЦЕ У СТРІЧЦІ</span><h1>Створити акаунт</h1>{% include "errors.html" %}<form method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="name">Як до тебе звертатися</label><input type="text" name="name" id="name" maxlength="60" autocomplete="name" required>
+    <label for="login">Логін</label><input type="text" name="login" id="login" maxlength="40" autocomplete="username" required>
+    <label for="password">Пароль</label><input type="password" name="password" id="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+    <button class="primary-button" type="submit">Зареєструватися <span>↗</span></button>
+</form><p class="form-switch">Вже маєш акаунт? <a href="{{ url_for('auth') }}">Увійти</a></p><p class="form-note">Нові акаунти можуть коментувати й ставити вподобання. Публікувати дописи може лише адміністратор.</p></section>
+{% endblock %}

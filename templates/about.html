@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Про автора — EugiBlog{% endblock %}
+{% block body %}
+<section class="about-panel"><span class="eyebrow">ЗА ЦИМ БЛОГОМ</span>
+{% if current_user and current_user['role'] == 'admin' %}<a class="about-edit" href="{{ url_for('user_edit') }}">Редагувати профіль ↗</a>{% endif %}
+{% if user and user['image'] %}<img class="about-avatar" src="{{ url_for('static', filename='images/' + user['image']) }}" alt="Фото автора">{% endif %}
+{% if user %}<h1>{{ user['name'] }}</h1><p class="about-short">{{ user['description_short'] }}</p><div class="about-description">{{ user['description'] }}</div>{% else %}<h1>Автор блогу</h1><p class="about-short">Залишаю тут те, що цікаво осмислити.</p>{% endif %}
+</section>
+{% endblock %}

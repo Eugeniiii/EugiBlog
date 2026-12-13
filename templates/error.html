@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} — {{ title }} · EugiBlog{% endblock %}
+{% block body %}
+<section class="error-page" aria-labelledby="error-title"><div class="error-art" aria-hidden="true"><span class="error-code">{{ code }}</span><span class="error-symbol material-symbols-rounded">sentiment_dissatisfied</span></div><div class="error-copy"><span class="eyebrow">EUGIBLOG / {{ code }}</span><h1 id="error-title">{{ title }}</h1><p>{{ message }}</p><a class="primary-button error-home-link" href="{{ url_for('index') }}"><span class="material-symbols-rounded" aria-hidden="true">home</span>На головну</a></div></section>
+{% endblock %}

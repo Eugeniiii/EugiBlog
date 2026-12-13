@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] or 'Нотатка' }} — EugiBlog{% endblock %}
+{% block body %}
+<a class="back-link" href="{{ url_for('post_category', category_name=category['category_name']) }}">← До розділу</a>
+<article class="post-card full-post">
+    <div class="post-meta"><span class="post-avatar">Є</span><span class="post-author">Євгеній <span class="material-symbols-rounded author-dot" aria-label="Автор блогу">verified</span></span><span class="meta-dot">·</span><time>{{ post['datetime'] }}</time></div>
+    <div class="post-stats full-post-stats"><span><span class="material-symbols-rounded">visibility</span>{{ metrics['view_count'] }} переглядів</span><span><span class="material-symbols-rounded">group</span>{{ metrics['unique_view_count'] }} унікальних відвідувачів</span><span><span class="material-symbols-rounded">chat_bubble</span>{{ metrics['comment_count'] }} коментарів</span></div>
+    <div class="post-category-tag standalone-tag">{{ {'category1':'Власне життя','category2':'GameDev','category3':'Ідеї','category4':'Інші проєкти'}.get(category['category_name'], category['category_name']) }}</div>
+    {% if post['title'] %}<h1 class="post-title full-post-title">{{ post['title'] }}</h1>{% endif %}
+    {% if post['image'] %}<img src="{{ url_for('static', filename='uploads/' + post['image']) }}" class="post-image full-post-image" alt="Зображення до допису">{% endif %}
+    <div class="post-text full-post-text">{{ post['text'] }}</div>
+    <div class="post-actions">
+        {% if current_user %}<form method="POST" action="{{ url_for('like_post', post_id=post['post_id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="like-button {% if liked %}is-liked{% endif %}" type="submit" aria-pressed="{{ 'true' if liked else 'false' }}"><span class="material-symbols-rounded" aria-hidden="true">{{ 'favorite' if liked else 'favorite' }}</span> {{ likes }} вподобань</button></form>{% else %}<a class="like-button" href="{{ url_for('auth') }}"><span class="material-symbols-rounded" aria-hidden="true">favorite</span> {{ likes }} вподобань · увійди, щоб вподобати</a>{% endif %}
+        {% if current_user and current_user['role'] == 'admin' %}<form method="POST" action="{{ url_for('delete_post', post_id=post['post_id'], category_name=category['category_name']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="post-action delete-button" type="submit"><span class="material-symbols-rounded" aria-hidden="true">delete</span> Видалити допис</button></form>{% endif %}
+    </div>
+</article>
+<section class="comments-panel" id="comments"><div class="comments-heading"><span class="eyebrow">РОЗМОВА</span><h2>Коментарі <span>{{ comments|length }}</span></h2></div>
+    {% if current_user %}<form class="comment-form" method="POST" action="{{ url_for('comment_post', post_id=post['post_id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label class="visually-hidden" for="comment-text">Твій коментар</label><textarea id="comment-text" name="text" maxlength="2000" rows="3" placeholder="Додай думку до розмови…" required></textarea><button class="primary-button" type="submit">Написати <span class="material-symbols-rounded" aria-hidden="true">send</span></button></form>{% else %}<p class="comment-login">Щоб долучитися до розмови, <a href="{{ url_for('auth') }}">увійди</a> або <a href="{{ url_for('register') }}">створи акаунт</a>.</p>{% endif %}
+    <div class="comment-list">{% for comment in comments %}<article class="comment"><div class="comment-avatar">{{ comment['name'][:1]|upper }}</div><div class="comment-content"><div class="comment-meta"><strong>{{ comment['name'] }}</strong><span>@{{ comment['login'] }}</span><time>{{ comment['datetime'] }}</time></div><p>{{ comment['text'] }}</p></div></article>{% else %}<p class="no-comments">Поки без коментарів. Розмова може початися з тебе.</p>{% endfor %}</div>
+</section>
+{% endblock %}

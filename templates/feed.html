@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Стрічка — EugiBlog{% endblock %}
+{% block body %}
+<header class="feed-heading category-heading"><div><span class="eyebrow">EUGIBLOG / УСІ ДОПИСИ</span><h1>Стрічка</h1></div><span class="material-symbols-rounded category-spark" aria-hidden="true">dynamic_feed</span></header>
+<p class="category-intro">Усі записи блогу — від найновіших до перших.</p>
+<form class="feed-controls" method="GET" action="{{ url_for('feed') }}"><label>Сортування<select name="sort"><option value="newest" {% if sort=='newest' %}selected{% endif %}>Спочатку нові</option><option value="oldest" {% if sort=='oldest' %}selected{% endif %}>Спочатку старі</option><option value="views" {% if sort=='views' %}selected{% endif %}>За переглядами</option><option value="likes" {% if sort=='likes' %}selected{% endif %}>За вподобаннями</option><option value="comments" {% if sort=='comments' %}selected{% endif %}>За коментарями</option></select></label><label>Вигляд<select name="layout"><option value="list" {% if layout=='list' %}selected{% endif %}>Список</option><option value="grid-2" {% if layout=='grid-2' %}selected{% endif %}>2 у ряд</option><option value="grid-3" {% if layout=='grid-3' %}selected{% endif %}>3 у ряд</option></select></label><button class="primary-button" type="submit">Застосувати</button></form>
+<section class="post-feed feed-layout-{{ layout }}" aria-label="Усі дописи">{% for post in posts %}{% include "post_card.html" %}{% else %}<div class="empty-feed"><div class="empty-mark"><span class="material-symbols-rounded" aria-hidden="true">edit_note</span></div><div><h3>Стрічка поки порожня</h3><p>Нові записи з’являться тут.</p></div></div>{% endfor %}</section>
+{% endblock %}
